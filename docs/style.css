@@ -279,3 +279,6 @@ footer p { margin: 0 0 0.3rem; }
 
 /* The stamp may hang over the edge of the sheet, but never widen the page. */
 main { overflow-x: clip; }
+
+/* See index.html: only shown where this file is blocked. */
+.stuck { display: none; }
