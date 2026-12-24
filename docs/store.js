@@ -28,15 +28,19 @@ function readSheet(raw) {
   return sheet;
 }
 
+/** The first five sheets a player finished. More are not needed. */
+const firstFive = (ids) => [...new Set(ids)].filter((id) => /^(daily|practice) /.test(id)).slice(0, 5);
+
 /** Reads the stored text. Whatever is damaged is dropped; the rest is kept. */
 export function read(text) {
   let raw = null;
   try {
     raw = JSON.parse(text);
   } catch { /* not JSON */ }
-  const store = { seen: false, sheets: {}, results: {} };
+  const store = { seen: false, sheets: {}, results: {}, finished: [], quiet: false };
   if (!isObject(raw)) return store;
   store.seen = raw.seen === true;
+  store.quiet = raw.quiet === true;
   if (isObject(raw.sheets)) {
     for (const [id, value] of Object.entries(raw.sheets)) {
       const sheet = /^(daily|practice) /.test(id) ? readSheet(value) : null;
@@ -44,6 +48,8 @@ export function read(text) {
     }
   }
   if (isObject(raw.results)) for (const day of Object.keys(raw.results)) if (/^\d+$/.test(day) && raw.results[day] === true) store.results[day] = true;
+  // Saved before `finished` existed: count at most two, so that the next one is the third.
+  store.finished = Array.isArray(raw.finished) ? firstFive(raw.finished) : Object.keys(store.sheets).filter((id) => store.sheets[id].done).slice(0, 2);
   return store;
 }
 
@@ -69,6 +75,8 @@ export function merge(disk, mine, id) {
     seen: disk.seen || mine.seen,
     sheets: { ...disk.sheets },
     results: { ...disk.results, ...mine.results },
+    finished: firstFive([...disk.finished, ...mine.finished]),
+    quiet: disk.quiet || mine.quiet,
   };
   const sheet = id === null ? undefined : mine.sheets[id];
   if (sheet && !(out.sheets[id]?.done && !sheet.done)) out.sheets[id] = sheet;
@@ -115,6 +123,14 @@ export function unfinished(store, today, current) {
 
 /** A sheet counts for its own day if it was opened on that day, however late it is finished. */
 export const counts = (sheet, day) => day !== null && sheet.done && sheet.opened === day;
+
+/** Notes a finished sheet. The sample does not count. */
+export function noteFinished(store, id) {
+  store.finished = firstFive([...store.finished, id]);
+}
+
+/** The question about coming back belongs to the third, fourth and fifth finished sheet. */
+export const asks = (store, id) => !store.quiet && store.finished.indexOf(id) >= 2;
 
 /** Days in a row, ending today or, when today is still open, yesterday. */
 export function streak(results, today) {

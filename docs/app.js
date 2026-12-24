@@ -1,5 +1,5 @@
 import { T } from "./text.en.js";
-import { DAY_MS, FIRST_DAY, address, choose, counts, dayOf, fit, merge, newSheet, read, streak, unfinished } from "./store.js";
+import { DAY_MS, FIRST_DAY, address, asks, choose, counts, dayOf, fit, merge, newSheet, noteFinished, read, streak, unfinished } from "./store.js";
 
 const KEY = "withheld-nouns.v1";
 const $ = (id) => document.getElementById(id);
@@ -47,6 +47,7 @@ window.addEventListener("storage", (event) => {
   if (!now) return;
   store = merge(now, store, null);
   offerContinue();
+  if (play?.done) drawTray();
   if (!play || id === "tutorial") return;
   const theirs = store.sheets[id];
   const marks = (sheet) => JSON.stringify({ ...sheet, time: 0, last: 0 });
@@ -203,7 +204,22 @@ function drawAll() {
 function drawTray() {
   $("tray").hidden = false;
   $("tray").classList.toggle("working", selected !== null);
-  $("drawer").replaceChildren(...(play.done ? [] : selected === null ? overview() : workOn(selected)));
+  $("drawer").replaceChildren(...(play.done ? question() : selected === null ? overview() : workOn(selected)));
+}
+
+/** One quiet line under a finished sheet. Nothing is sent: it is a plain link. */
+function question() {
+  if (!asks(store, id)) return [];
+  const dismiss = () => {
+    store.quiet = true;
+    save();
+    drawTray();
+    $("slip").querySelector("button")?.focus({ preventScroll: true });
+  };
+  return [el("div", { class: "ask" },
+    el("p", {}, `${T.ask} `, el("a", { href: "https://github.com/kolesnikovvr/withheld-nouns/issues/1", target: "_blank", rel: "noopener" }, T.askLink)),
+    el("p", {}, T.askNote),
+    button(T.askNever, dismiss))];
 }
 
 function overview() {
@@ -396,6 +412,7 @@ function finish(now) {
     store.seen = true;
     slip([T.coachDone], [button(T.openToday, goToday, "go")]);
   } else {
+    if (now) noteFinished(store, id);
     const own = counts(play, day);
     if (own) store.results[day] = true;
     const lines = [T.doneTitle(puzzle.bars.length), T.result(clock(play.time), play.slips, play.hints)];

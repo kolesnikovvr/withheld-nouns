@@ -1,7 +1,7 @@
 // Run with: node --test tests/store.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FIRST_DAY, address, choose, counts, dayOf, fit, merge, newSheet, read, streak, unfinished } from "../docs/store.js";
+import { FIRST_DAY, address, asks, choose, counts, dayOf, fit, merge, newSheet, noteFinished, read, streak, unfinished } from "../docs/store.js";
 
 const day = FIRST_DAY + 3;
 const daily = `daily ${day}`;
@@ -89,6 +89,40 @@ test("starting another practice sheet keeps unfinished ones, up to five", () => 
   store.sheets["practice 11 0"] = newSheet(day);
   const kept = Object.keys(merge(store, store, "practice 11 0").sheets).map((id) => Number(id.split(" ")[1]));
   assert.deepEqual(kept.sort((a, b) => a - b), [4, 5, 6, 7, 8, 11]);
+});
+
+test("the question belongs to the third, fourth and fifth finished sheet", () => {
+  const ids = [daily, "practice 1 0", "practice 2 0", "practice 3 0", "practice 4 0", "practice 5 0", "practice 6 0"];
+  let store = read(null);
+  const shown = ids.filter((id) => {
+    noteFinished(store, id);
+    noteFinished(store, id); // finishing it again changes nothing
+    store = read(JSON.stringify(store));
+    return asks(store, id);
+  });
+  assert.deepEqual(shown, ids.slice(2, 5));
+  assert.equal(asks(store, "practice 2 0"), true, "still there when reopened");
+  noteFinished(store, "tutorial");
+  assert.equal(store.finished.includes("tutorial"), false);
+  // Dismissed in one tab, it stays dismissed after a save from the other.
+  const other = structuredClone(store);
+  store.quiet = true;
+  assert.equal(asks(merge(store, other, null), "practice 2 0"), false);
+  assert.equal(asks(merge(other, store, null), "practice 2 0"), false);
+  assert.equal(read(JSON.stringify(store)).quiet, true);
+});
+
+test("finished sheets from two tabs, the first version or damaged data", () => {
+  const a = read(null);
+  const b = read(null);
+  noteFinished(a, daily);
+  noteFinished(b, "practice 1 0");
+  assert.deepEqual(merge(a, b, null).finished, [daily, "practice 1 0"]);
+  const sheets = {};
+  for (let n = 0; n < 4; n += 1) sheets[`daily ${day + n}`] = { ...newSheet(day), done: true };
+  assert.equal(read(JSON.stringify({ sheets })).finished.length, 2);
+  for (const finished of [3, "x", {}, null]) assert.deepEqual(read(JSON.stringify({ finished, quiet: 1 })), read(null));
+  assert.deepEqual(read(JSON.stringify({ finished: [1, null, "x", daily, daily, {}] })).finished, [daily]);
 });
 
 test("dates before the first sheet wait", () => {
