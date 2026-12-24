@@ -1,5 +1,5 @@
 import { T } from "./text.en.js";
-import { DAY_MS, FIRST_DAY, choose, counts, dayOf, fit, merge, newSheet, read, streak } from "./store.js";
+import { DAY_MS, FIRST_DAY, address, choose, counts, dayOf, fit, merge, newSheet, read, streak, unfinished } from "./store.js";
 
 const KEY = "withheld-nouns.v1";
 const $ = (id) => document.getElementById(id);
@@ -28,6 +28,7 @@ let store = disk() ?? read(null);
 
 /** Writes only what this tab changed, over whatever other tabs have written since. */
 function save() {
+  if (play) play.last = Date.now();
   const now = disk();
   if (!now) return;
   store = merge(now, store, play && id !== "tutorial" ? id : null);
@@ -36,6 +37,7 @@ function save() {
   } catch { /* full or blocked: play on without saving */ }
   // Another tab finished this very sheet: show that.
   if (play && id !== "tutorial" && store.sheets[id] !== play) resume();
+  offerContinue();
 }
 
 /** Another tab wrote something: take it over. */
@@ -44,9 +46,10 @@ window.addEventListener("storage", (event) => {
   const now = disk();
   if (!now) return;
   store = merge(now, store, null);
+  offerContinue();
   if (!play || id === "tutorial") return;
   const theirs = store.sheets[id];
-  const marks = (sheet) => JSON.stringify({ ...sheet, time: 0 });
+  const marks = (sheet) => JSON.stringify({ ...sheet, time: 0, last: 0 });
   if (theirs && marks(theirs) !== marks(play)) resume();
   else store.sheets[id] = play;
 });
@@ -89,6 +92,7 @@ function wait() {
     el("h2", { id: "title" }, T.waitTitle),
     el("p", {}, T.waitText(longDate(FIRST_DAY), longDate(today()))),
     el("div", { class: "row" }, button(T.replayTutorial, () => go("#sample"), "go"), button(T.practice, practiceDialog)));
+  offerContinue();
 }
 const longDate = (d) => {
   const date = new Date(d * DAY_MS);
@@ -192,6 +196,7 @@ function drawAll() {
         el("span", {}, note.text)))));
   $("hint").hidden = play.done || id === "tutorial";
   drawTray();
+  offerContinue();
   fresh = null;
 }
 
@@ -467,6 +472,28 @@ function practiceDialog() {
   dialog(T.practiceTitle, el("p", {}, T.practiceHelp),
     el("p", { class: "row" }, ...T.levels.map(([name, level]) => button(name, pick(level)))));
 }
+
+/** The way back to sheets that were left unfinished. */
+const waiting = () => unfinished(store, today(), id);
+function offerContinue() {
+  $("continue").hidden = waiting().length === 0;
+}
+function continueDialog() {
+  const items = waiting().slice(0, 20).map((other) => {
+    const sheet = ask(other);
+    const [kind, number] = other.split(" ");
+    const name = kind === "daily" ? `${T.issue(number - FIRST_DAY + 1)}, ${longDate(Number(number))}` : T.practiceIssue;
+    const inked = Object.keys(fit(store.sheets[other], sheet).ink).length;
+    const open = () => {
+      $("dialog").close();
+      go(address(other, today()));
+    };
+    return el("li", {}, el("button", { type: "button", onclick: open },
+      el("span", {}, sheet.title), el("small", {}, T.progress(name, inked, sheet.bars.length))));
+  });
+  if (!items.length) return offerContinue();
+  dialog(T.continueTitle, el("ul", { class: "sheets" }, ...items));
+}
 function rulesDialog() {
   const sample = () => {
     $("dialog").close();
@@ -495,11 +522,13 @@ setInterval(() => {
   if (play.time % 5 === 0) save();
 }, 1000);
 
+$("continue").textContent = T.continue;
 $("today").textContent = T.today;
 $("practice").textContent = T.practice;
 $("rules").textContent = T.rules;
 $("notes-title").textContent = T.notes;
 $("hint").textContent = T.hint;
+$("continue").addEventListener("click", continueDialog);
 $("today").addEventListener("click", goToday);
 $("practice").addEventListener("click", practiceDialog);
 $("rules").addEventListener("click", rulesDialog);

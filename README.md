@@ -6,7 +6,7 @@ A daily logic puzzle for the browser. An odd little office has taped over the no
 - The notes in the margin are always true. Some call a bar by what the sheet says about it ("the person who waved"), so you have to read the page.
 - Pencil is free. Ink is checked.
 
-Everyone gets the same sheet on the same date. There is a practice mode, a sample sheet that teaches the rules, and a hint that explains the next deduction in words. Progress stays in your browser (`localStorage`); the page loads its own files and then makes no requests.
+Everyone gets the same sheet on the same date. There is a practice mode, a sample sheet that teaches the rules, and a hint that explains the next deduction in words. **Continue** leads back to sheets left unfinished. Progress stays in your browser (`localStorage`); the page loads its own files and then makes no requests.
 
 [DESIGN.md](DESIGN.md) has the rules, the reasoning behind them and the weekly difficulty.
 

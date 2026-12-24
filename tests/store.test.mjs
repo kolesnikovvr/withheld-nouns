@@ -1,7 +1,7 @@
 // Run with: node --test tests/store.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FIRST_DAY, choose, counts, dayOf, fit, merge, newSheet, read, streak } from "../docs/store.js";
+import { FIRST_DAY, address, choose, counts, dayOf, fit, merge, newSheet, read, streak, unfinished } from "../docs/store.js";
 
 const day = FIRST_DAY + 3;
 const daily = `daily ${day}`;
@@ -51,6 +51,44 @@ test("a sheet finished after midnight counts for the day it belongs to", () => {
   assert.equal(counts(sheet, null), false, "practice");
   assert.equal(streak({ [day - 1]: true, [day]: true }, day + 1), 2);
   assert.equal(streak({ [day]: true }, day + 2), 0);
+});
+
+test("unfinished sheets can be found again, most recent first", () => {
+  const touched = (opened, last) => ({ ...newSheet(opened), pencil: { 0: 1 }, last });
+  const store = read(null);
+  assert.deepEqual(unfinished(store, day, null), [], "nothing saved");
+  store.sheets = {
+    "practice 7 3": touched(day - 2, 500),
+    [`daily ${day - 2}`]: touched(day - 2, 900),
+    [`daily ${day - 1}`]: { ...newSheet(day - 1), last: 700 }, // only opened, but it still counts
+    [`daily ${day - 3}`]: newSheet(day - 3), // only opened, long ago
+    "practice 8 3": newSheet(day), // nothing to go back for
+    "practice 9 3": { ...touched(day, 999), done: true },
+    [daily]: touched(day, 999), // has its own button
+  };
+  const ids = [`daily ${day - 2}`, `daily ${day - 1}`, "practice 7 3"];
+  assert.deepEqual(unfinished(store, day, daily), ids);
+  assert.deepEqual(unfinished(store, day, ids[0]), ids.slice(1), "not the open one");
+  assert.deepEqual(unfinished(read(JSON.stringify(store)), day, null), ids, "after a restart");
+  // Each address opens the very sheet, also before the tutorial was finished.
+  for (const id of ids) assert.deepEqual(choose(address(id, day), day, false), { open: id });
+});
+
+test("sheets saved by the first version, or damaged, are handled", () => {
+  // No `last` in these: they go by the day they were opened.
+  const old = (opened) => ({ opened, ink: { 0: 1 }, pencil: {}, off: {}, ticks: [], marks: {}, slips: 0, hints: 0, hintAt: null, time: 9, done: false });
+  const sheets = { "practice 7 3": old(day), [`daily ${day - 1}`]: old(day - 1), "daily x": old(day), "daily 1": old(day), [`daily ${day + 1}`]: old(day), "practice 9999999999 3": old(day), "practice 5 9": old(day), "practice 6 1": { ink: 3 } };
+  assert.deepEqual(unfinished(read(JSON.stringify({ sheets })), day, null), ["practice 7 3", `daily ${day - 1}`]);
+});
+
+test("starting another practice sheet keeps unfinished ones, up to five", () => {
+  const store = read(null);
+  for (let n = 1; n <= 8; n += 1) store.sheets[`practice ${n} 0`] = { ...newSheet(day), ink: { 0: 0 }, last: n };
+  store.sheets["practice 9 0"] = { ...newSheet(day), ink: { 0: 0 }, last: 99, done: true };
+  store.sheets["practice 10 0"] = newSheet(day);
+  store.sheets["practice 11 0"] = newSheet(day);
+  const kept = Object.keys(merge(store, store, "practice 11 0").sheets).map((id) => Number(id.split(" ")[1]));
+  assert.deepEqual(kept.sort((a, b) => a - b), [4, 5, 6, 7, 8, 11]);
 });
 
 test("dates before the first sheet wait", () => {

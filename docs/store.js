@@ -12,7 +12,7 @@ export function dayOf(date) {
 }
 
 export function newSheet(day) {
-  return { opened: day, ink: {}, pencil: {}, off: {}, ticks: [], marks: {}, slips: 0, hints: 0, hintAt: null, time: 0, done: false };
+  return { opened: day, last: 0, ink: {}, pencil: {}, off: {}, ticks: [], marks: {}, slips: 0, hints: 0, hintAt: null, time: 0, done: false };
 }
 
 /** Repairs one stored sheet, or returns null when nothing can be saved. */
@@ -22,7 +22,7 @@ function readSheet(raw) {
   for (const key of ["ink", "pencil", "marks"]) if (isObject(raw[key])) sheet[key] = { ...raw[key] };
   if (isObject(raw.off)) for (const [b, list] of Object.entries(raw.off)) if (Array.isArray(list)) sheet.off[b] = [...list];
   if (Array.isArray(raw.ticks)) sheet.ticks = [...raw.ticks];
-  for (const key of ["slips", "hints", "time"]) sheet[key] = count(raw[key]);
+  for (const key of ["last", "slips", "hints", "time"]) sheet[key] = count(raw[key]);
   if (typeof raw.hintAt === "string") sheet.hintAt = raw.hintAt;
   sheet.done = raw.done === true;
   return sheet;
@@ -61,7 +61,8 @@ export function fit(sheet, puzzle) {
 /**
  * What to write when this tab changed only the sheet `id` (or nothing, when null).
  * Everything else comes from the disk, so another tab's work stays. A finished sheet
- * is never replaced by an unfinished one. Only the newest practice sheet is kept.
+ * is never replaced by an unfinished one. Of the other practice sheets only the five newest
+ * with unfinished work are kept.
  */
 export function merge(disk, mine, id) {
   const out = {
@@ -72,9 +73,44 @@ export function merge(disk, mine, id) {
   const sheet = id === null ? undefined : mine.sheets[id];
   if (sheet && !(out.sheets[id]?.done && !sheet.done)) out.sheets[id] = sheet;
   if (id?.startsWith("practice ")) {
-    for (const key of Object.keys(out.sheets)) if (key.startsWith("practice ") && key !== id) delete out.sheets[key];
+    const others = Object.keys(out.sheets).filter((key) => key.startsWith("practice ") && key !== id);
+    const keep = others.filter((key) => started(out.sheets[key])).sort(newest(out.sheets)).slice(0, 5);
+    for (const key of others) if (!keep.includes(key)) delete out.sheets[key];
   }
   return out;
+}
+
+/** Is there any unfinished work on it? */
+const started = (sheet) =>
+  !sheet.done && (sheet.slips > 0 || sheet.hints > 0 || sheet.ticks.length > 0 ||
+    [sheet.ink, sheet.pencil].some((marks) => Object.keys(marks).length > 0) ||
+    Object.values(sheet.off).some((list) => list.length > 0));
+
+/** Sheets saved before `last` existed go by the day they were opened. */
+const when = (sheet) => sheet.last || (sheet.opened ?? 0) * DAY_MS;
+const newest = (sheets) => (a, b) => when(sheets[b]) - when(sheets[a]);
+
+/** The address of a stored sheet, or null when it cannot be opened today. */
+export function address(id, today) {
+  const trial = id.match(/^practice (\d{1,10}) ([0-6])$/);
+  if (trial) return Number(trial[1]) < 2 ** 32 ? `#practice-${trial[1]}-${trial[2]}` : null;
+  const day = /^daily \d{5}$/.test(id) ? Number(id.slice(6)) : NaN;
+  return day >= FIRST_DAY && day <= today ? `#${new Date(day * DAY_MS).toISOString().slice(0, 10)}` : null;
+}
+
+/**
+ * Sheets to go back to, most recent first, without the one on the desk and without today's,
+ * which has its own button. Yesterday's is there even when it was only opened, because
+ * it still counts for the streak.
+ */
+export function unfinished(store, today, current) {
+  const waiting = (id) => {
+    const sheet = store.sheets[id];
+    return started(sheet) || (id === `daily ${today - 1}` && !sheet.done && sheet.opened === today - 1);
+  };
+  return Object.keys(store.sheets)
+    .filter((id) => id !== current && id !== `daily ${today}` && address(id, today) !== null && waiting(id))
+    .sort(newest(store.sheets));
 }
 
 /** A sheet counts for its own day if it was opened on that day, however late it is finished. */
