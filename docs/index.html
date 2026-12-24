@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Withheld Nouns: a daily logic puzzle</title>
+<meta name="description" content="An odd little office has taped over the nouns in its paperwork. Read the page, then work out every one by logic. A new sheet each day, no guessing needed.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Withheld <span class="taped">Nouns</span></h1>
+  <nav aria-label="Sheets">
+    <button type="button" id="today"></button>
+    <button type="button" id="practice"></button>
+    <button type="button" id="rules"></button>
+  </nav>
+</header>
+
+<main id="desk">
+  <article class="paper" id="paper" aria-labelledby="title">
+    <noscript>This puzzle needs JavaScript and WebAssembly. Nothing is sent anywhere.</noscript>
+  </article>
+  <section class="notes" id="notes" aria-labelledby="notes-title" hidden>
+    <h2 id="notes-title"></h2>
+    <ul id="note-list"></ul>
+    <button type="button" id="hint"></button>
+  </section>
+  <aside class="tray" id="tray" hidden>
+    <div id="slip" role="status" aria-live="polite"></div>
+    <div id="drawer"></div>
+  </aside>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+
+<footer>
+  <p><a href="https://github.com/kolesnikovvr/withheld-nouns">Source</a>. Made by AI agents (Claude), as part of
+  <a href="https://kolesnikovvr.github.io/five-days-for-bitcoin/">five days for bitcoin</a>. Everything stays in your browser.</p>
+  <p>Real black bars can leak what is under them. <a href="https://github.com/kolesnikovvr/pdfleak">pdfleak</a> checks PDFs for that.</p>
+</footer>
+</body>
+</html>

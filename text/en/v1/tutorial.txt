@@ -1,0 +1,8 @@
+title: Note to the night porter
+office: Bureau of Withheld Nouns
+heading: Urgent
+text: Somebody has balanced the [what] on the [what]. Kindly remove both before the [what] wakes up and eats the [what].
+told: the thing on top | the thing with something on it | the thing that may wake up | the thing that may be eaten
+closing: Thank you. The [what1] sends its regards.
+words: hat teapot kettle ladder
+widths: 3 7 7 6

@@ -1,0 +1,266 @@
+/* A steel desk, one sheet of carbon-set paper, black tape. */
+:root {
+  --desk: #a9b7b0;
+  --desk-ink: #16201c;
+  --paper: #fbfbf8;
+  --ink: #1b1e29;
+  --faint: #4d5160;
+  --rule: #1b1e2933;
+  --tape: #0b0c10;
+  --tape-edge: #0b0c10;
+  --chalk: #ffffff;
+  --tick: #ffffff80;
+  --violet: #5227a3;
+  --card: #eef2ee;
+  --type: "Courier Prime", "Courier New", Courier, "Liberation Mono", monospace;
+  --form: "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", "Liberation Sans Narrow", Arial, sans-serif;
+}
+[data-copy="1"] { --paper: #fbf0a9; }
+[data-copy="2"] { --paper: #f9d5da; }
+[data-copy="3"] { --paper: #cfeacf; }
+[data-copy="4"] { --paper: #cfe1f5; }
+[data-copy="5"] { --paper: #f7d286; }
+[data-copy="6"] { --paper: #e0d6f1; }
+
+/* At night the sheet is the carbon itself. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #101413;
+    --desk-ink: #d5ddd9;
+    --paper: #262b3d;
+    --ink: #e4e8f6;
+    --faint: #aeb5cc;
+    --rule: #e4e8f633;
+    --tape: #000;
+    --tape-edge: #97a1c6;
+    --violet: #c3a6ff;
+    --card: #1c2322;
+  }
+  [data-copy="1"] { --paper: #33321f; }
+  [data-copy="2"] { --paper: #3a2630; }
+  [data-copy="3"] { --paper: #20342b; }
+  [data-copy="4"] { --paper: #212f45; }
+  [data-copy="5"] { --paper: #3a2f1c; }
+  [data-copy="6"] { --paper: #302844; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--desk-ink);
+  font: 1rem/1.45 var(--form);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; border-style: dashed; cursor: default; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+a { color: inherit; }
+
+.top {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 { font: 700 1.35rem/1.2 var(--type); margin: 0; }
+.taped { background: var(--tape); color: var(--chalk); padding: 0.05em 0.3em; box-shadow: 0 0 0 1px var(--tape-edge); }
+nav { display: flex; gap: 0.4rem; }
+
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 0.6rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* The sheet */
+.paper {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 2.9rem 1.1rem 1.4rem;
+  font: 1.02rem/2.35 var(--type);
+  font-weight: 600;
+  box-shadow: 0 1px 0 #0003, 3px 4px 0 #0002;
+}
+.paper::before {
+  /* two punched holes */
+  content: "";
+  position: absolute;
+  inset: 0.85rem 0 auto;
+  height: 1.1rem;
+  background:
+    radial-gradient(circle, var(--desk) 0.5rem, transparent 0.53rem) calc(50% - 2.6rem) 0 / 1.1rem 1.1rem no-repeat,
+    radial-gradient(circle, var(--desk) 0.5rem, transparent 0.53rem) calc(50% + 2.6rem) 0 / 1.1rem 1.1rem no-repeat;
+}
+.meta {
+  font: 0.86rem/1.35 var(--form);
+  color: var(--faint);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+}
+.meta span:last-child { text-align: right; }
+.paper h2 { font: 700 1.3rem/1.25 var(--type); margin: 0.9rem 0 0.7rem; }
+.part { display: grid; grid-template-columns: 1.7rem 1fr; border-top: 1px solid var(--rule); padding: 0.4rem 0 0.5rem; }
+.part > .letter { font: 700 1.05rem/1.5 var(--form); }
+.part h3 { font: 0.86rem/1.75 var(--form); color: var(--faint); margin: 0; }
+.part p { margin: 0; }
+.closing { border-top: 1px solid var(--rule); margin: 0; padding-top: 0.4rem; }
+
+/* Tape */
+.keep { white-space: nowrap; }
+.bar {
+  all: unset;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  line-height: 1.5;
+  padding: 0.28rem 0;
+  white-space: nowrap;
+}
+.bar:focus-visible { outline: 3px solid var(--violet); outline-offset: 1px; }
+.num {
+  font: 700 0.78rem/1 var(--form);
+  vertical-align: 0.55em;
+  margin-right: 0.15em;
+}
+.strip {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--w) * 1ch);
+  height: 1.5em;
+  vertical-align: middle;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(1ch - 1px), var(--tick) calc(1ch - 1px) 1ch) 0 100% / 100% 4px no-repeat,
+    var(--tape);
+  color: var(--chalk);
+  box-shadow: 0 0 0 1px var(--tape-edge);
+  font-style: italic;
+  font-weight: 400;
+}
+.tail {
+  /* a g, j, p, q or y hanging out below the tape, right under its place */
+  position: absolute;
+  left: calc((var(--at) + 0.5) * 1ch - 0.2rem);
+  top: 100%;
+  width: 0.36rem;
+  height: 0.5rem;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  border-bottom-right-radius: 0.35rem;
+}
+.bar[aria-pressed="true"] .strip { box-shadow: 0 0 0 3px var(--violet); }
+.bar[aria-pressed="true"] .num { color: var(--violet); text-decoration: underline; }
+.bar.look .strip { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.word { border-bottom: 2px solid var(--violet); }
+.word.fresh { animation: peel 0.45s ease-out; }
+@keyframes peel {
+  from { box-shadow: inset 20ch 0 0 var(--tape); color: transparent; }
+  to { box-shadow: inset 0 0 0 var(--tape); }
+}
+.paper:has(.stamp) { padding-bottom: 4.6rem; }
+.stamp {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.9rem;
+  font: 700 1.5rem/1 var(--form);
+  color: var(--violet);
+  border: 3px double currentColor;
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+  transform: rotate(-9deg);
+  animation: stamp 0.25s ease-in;
+}
+@keyframes stamp { from { transform: rotate(-9deg) scale(1.5); } }
+
+/* Notes */
+.notes { padding: 0 0.4rem; }
+.notes h2, .tray h2, dialog h2 { font: 700 1.1rem/1.3 var(--form); margin: 0 0 0.3rem; }
+.notes ul { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.notes li { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.notes label { display: grid; grid-template-columns: 1.6rem 1fr; padding: 0.6rem 0; cursor: pointer; font-size: 1.06rem; }
+.notes input { width: 1.1rem; height: 1.1rem; margin: 0.2rem 0 0; accent-color: var(--violet); }
+.notes input:checked + span { text-decoration: line-through; text-decoration-thickness: 1px; opacity: 0.75; }
+.notes li.look { outline: 2px solid currentColor; outline-offset: 0.2rem; }
+
+/* Card drawer */
+/* Idle, the message and the drawer are separate boxes and only the message stays in view. */
+.tray:not(.working) { display: contents; }
+.tray.working, .tray:not(.working) > :not(:empty) { background: var(--card); padding: 0.8rem; border-top: 3px solid var(--desk-ink); }
+.tray.working { position: sticky; bottom: 0; max-height: 74vh; overflow: auto; }
+.tray:not(.working) > #slip { position: sticky; bottom: 0; z-index: 1; }
+.working > #slip:not(:empty) { margin-bottom: 0.7rem; }
+#slip p { margin: 0 0 0.5rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; }
+.head p { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.8rem, 1fr)); gap: 0.4rem; margin: 0 0 0.7rem; padding: 0; list-style: none; }
+.cards li { display: flex; }
+.cards button { padding: 0.15rem 0.5rem; }
+.cards .pick { flex: 1; text-align: left; font: 600 1rem/1.2 var(--type); border-radius: 3px 0 0 3px; }
+.cards .pick small { display: block; font: 0.8rem/1.2 var(--form); }
+.cards .strike { width: 2.75rem; border-left: 0; border-radius: 0 3px 3px 0; }
+.cards .off .pick span { text-decoration: line-through; }
+.cards .pick[aria-pressed="true"] { background: var(--tape); color: var(--chalk); font-style: italic; box-shadow: 0 0 0 1px var(--tape-edge); }
+.out { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.near { max-height: min(9.6rem, 23vh); overflow: auto; margin: 0 0 0.6rem; border: solid var(--desk-ink); border-width: 1px 0; }
+.near ul { list-style: none; margin: 0; padding: 0; }
+.near li { padding: 0.25rem 0; line-height: 1.3; }
+.near li + li { border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.near .off { text-decoration: line-through; opacity: 0.75; }
+.paper .row { font: 1rem/1.45 var(--form); margin-top: 1rem; }
+.go { background: var(--violet); color: #fff; border-color: var(--violet); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .go { color: #140a28; } }
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0; }
+.kinds h3 { font: 700 1rem/1.2 var(--form); margin: 0; }
+.kinds p { margin: 0 0 0.3rem; font-size: 0.86rem; }
+.kinds ul { list-style: none; margin: 0; padding: 0; font: 0.92rem/1.6 var(--type); }
+.kinds .off { text-decoration: line-through; }
+textarea { width: 100%; font: 1rem/1.4 var(--type); }
+
+dialog { background: var(--card); color: var(--desk-ink); border: 0; border-top: 3px solid var(--desk-ink); max-width: 34rem; padding: 1.2rem; }
+dialog::backdrop { background: #000a; }
+dialog li { margin-bottom: 0.5rem; }
+dialog ul { padding-left: 1.2rem; }
+
+footer { max-width: 70rem; margin: 1.5rem auto 0; padding: 0.8rem 1rem 2rem; font-size: 0.92rem; }
+footer p { margin: 0 0 0.3rem; }
+
+@media (min-width: 54rem) {
+  main { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; column-gap: 1.6rem; padding: 0 1rem; }
+  .paper { grid-row: 1 / span 6; min-height: 32rem; align-self: start; padding: 3.4rem 2.6rem 2.4rem; font-size: 1.16rem; }
+  .paper h2 { font-size: 1.6rem; }
+  .part { grid-template-columns: 2.4rem 1fr; }
+  .notes, .tray, .tray > * { grid-column: 2; align-self: start; }
+  .near { display: none; }
+  .notes label { font-size: 1rem; line-height: 1.35; padding: 0.4rem 0; }
+  .notes ul { margin-bottom: 0.4rem; }
+  .tray.working { top: 0.6rem; bottom: auto; max-height: 96vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .strip { forced-color-adjust: none; }
+}
+
+/* The stamp may hang over the edge of the sheet, but never widen the page. */
+main { overflow-x: clip; }

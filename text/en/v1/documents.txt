@@ -1,0 +1,509 @@
+@ Lost property report | Found, or nearly
+H Item | Search | Outcome
+A The [who] reports that the [what] was last seen in the [where], beside the [what].
+= the person who reported a loss | the thing that was reported lost | the place where the lost thing was last seen | -
+A At {time} the [who] handed in the [what], found in the [where] and described as "damp but hopeful".
+= the person who handed something in | the thing that was described as damp | the place where something damp was found
+B We searched the [where] twice and found only the [what], which the [who] insists was always there.
+= the place that was searched twice | the thing that the search turned up | the person who insists that something was always there
+B The [who] looked behind the [what], then in the [where], then gave up and had lunch.
+= the person who gave up and had lunch | the thing that somebody looked behind | the place that was searched just before lunch
+C The [what] has been returned to the [who], who asked us to keep the [what] in the [where] instead.
+= the thing that was given back | the person who got something back | the thing that we were asked to keep | the place where we were asked to keep something
+C Nobody has claimed the [what]. The [who] visits it in the [where] on Fridays.
+= the thing that is still waiting to be claimed | the person who makes a visit every Friday | the place where a visit takes place every Friday
+Z If found, do not let the [who1] near the [what1].
+Z Reward for the [what1]: one afternoon in the [where2] with the [who2].
+
+@ Minutes of the committee | Committee minutes, unsigned
+H Apologies | Discussion | Any other business
+A Apologies were received from the [who], who is stuck in the [where] with the [what].
+= the person who sent apologies | the place where somebody is stuck | the thing that is stuck along with somebody
+A The [who] arrived {n} minutes late, blamed the [what], and asked for the door to the [where] to be locked.
+= the person who arrived late | the thing that was blamed for the lateness | the place that somebody wants locked
+B The [who] proposed moving the [what] to the [where]. The motion was seconded by the [what], by accident.
+= the person who proposed a move | the thing that somebody wants to move | - | the thing that seconded the motion
+B It was agreed that the [what] is not a member. The [who] will write to everyone in the [where] to explain.
+= the thing that was ruled not to be a member | the person who has a letter to write | the place where everyone will get a letter
+C The [who] asked who had put the [what] in the [where]. The committee looked at its shoes, then at the [what].
+= the person who asked an awkward question | the thing that the awkward question was about | - | the thing that the committee looked at after its shoes
+C Biscuits will now be kept in the [where], guarded by the [who] and, at weekends, by the [what].
+= the place where the biscuits are kept | the person who guards the biscuits on weekdays | the thing that guards the biscuits at weekends
+Z Action: the [who1] to apologise to the [who2].
+Z The next meeting is in the [where1]. The [what1] is not invited.
+
+@ Minor incident among the buns | Bakery incident book
+H Incident | Witness | Remedy
+A At {time} the [who] opened the oven and found the [what], which had been missing from the [where].
+= the person who opened the oven | the thing that was in the oven | the place that something had been missing from
+A The [who] mistook the [what] for a loaf and sliced it in the [where], next to the [what].
+= the person who sliced something that was not bread | the thing that was mistaken for a loaf | the place where the slicing was done | the thing that was next to the slicing
+B The [who] heard a noise from the [where] and describes it as "like the [what], but with regret".
+= the person who heard a noise | the place where the noise came from | the thing that the noise sounded like
+B The [who] saw flour on the [what] and a trail of it leading to the [where].
+= the person who noticed the flour | the thing that had flour on it | the place that the trail of flour leads to
+C The [what] has been dusted off and moved to the [where]. The [who] has been given a bun.
+= the thing that has been dusted off | the place that something was moved to after dusting | the person who was given a bun
+C Customers who bought the [what] by mistake may exchange it in the [where], if the [who] is awake.
+= the thing that customers bought by mistake | the place where exchanges are made | the person who may be asleep
+Z No buns were harmed. The [what1] is resting.
+Z The [who1] now counts the loaves aloud.
+
+@ Noise complaint | A letter about the noise
+H Complaint | Investigation | Decision
+A For {n} nights the [who] has stood in the [where] and played the [what], badly.
+= the person who plays something badly | the place where the bad playing is done | the thing that is played badly
+A The [who] cannot sleep because somebody in the [where] keeps dropping the [what] on the [what].
+= the person who cannot sleep | the place where things are being dropped | the thing that keeps being dropped | the thing that keeps having something dropped on it
+B An inspector measured the [what] at {n}0 decibels in the [where]. The [who] denied owning ears.
+= the thing that an inspector measured | the place where the inspector took a measurement | the person who denied owning ears
+B We stood in the [where] at midnight. We heard the [what], then the [who], then an apology.
+= the place where we stood at midnight | the thing that was the first to be heard at midnight | the person who was heard just before the apology
+C The [what] may only be used in the [where], before nine, with the [who] present.
+= the thing that may only be used before nine | the place where something may be used before nine | the person who has to be present
+C The [who] must wrap the [what] in a towel and carry it to the [where] after dark.
+= the person who has some wrapping to do | the thing that has to be wrapped in a towel | the place that something must be carried to after dark
+Z The [who1] has been offered earplugs and the [what2].
+Z This letter was read aloud in the [where1]. Quietly.
+
+@ Weekly staff notice | To all staff
+H Reminders | Changes | Thanks
+A Whoever is storing the [what] in the [where] must label it. The [who] nearly ate it.
+= the thing that needs a label | the place where something without a label is stored | the person who nearly ate something
+A The [what] is not a doorstop. The [who] has said so twice, once from inside the [where].
+= the thing that people keep using as a doorstop | the person who has said something twice | the place that a complaint was once made from
+B From Monday the [who] will sit in the [where], and the [what] will take over the front desk.
+= the person who will have a new seat from Monday | the place where somebody will sit from Monday | the thing that will take over the front desk
+B The key to the [where] is now kept under the [what]. Please do not tell the [who] or the [what].
+= the place that the key opens | the thing that the key is kept under | the person who must not hear about the key | the thing that must not hear about the key
+C Thank you to the [who], who carried the [what] out of the [where] without being asked, or authorised.
+= the person who carried something without being asked | the thing that was carried out | the place that something was carried out of
+C Thanks to all who searched the [where] for the [who]. The [what] was a bonus.
+= the place that was searched by everyone | the person who was being searched for | the thing that was a bonus
+Z The [who2] is still looking at the [what1]. Please allow it.
+Z Smile. The [who1] is counting.
+
+@ Insurance claim | Claim form, continued
+H Loss | Cause | Assessment
+A The claimant, the [who], states that the [what] fell from the [where] and landed on the [what].
+= the person who is making the claim | the thing that fell | the place that something fell from | the thing that was landed on
+A The [who] wishes to claim for the [what], two scones and most of the [where].
+= the person who is making the claim | the thing that is claimed for along with the scones | the place that is mostly being claimed for
+B Somebody had left the [what] running in the [where]. The [who] says it had never run before.
+= the thing that was left running | the place where something was left running | the person who says something had never run before
+B A gust of wind took the [what] through the [where] and past the [who], who waved.
+= the thing that was taken by the wind | the place that the wind went through | the person who waved
+C Our assessor, the [who], visited the [where] and found the [what] in better condition than the assessor.
+= the person who is the assessor | the place that the assessor visited | the thing that is in better condition than the assessor
+C The [who] valued the [what] at nine coins, or eleven if it can stay in the [where].
+= the person who put a price on something | the thing that is worth nine coins | the place where something would be worth eleven coins
+Z Claim paid in part: the [what2], gift-wrapped.
+Z Claim refused. The [who1] may keep the crumbs.
+
+@ Exhibition labels: corrections | Museum: errata
+H Room one | Room two | Gift shop
+A The object labelled "ancient crown" is the [what]. The [who] left it in the [where] on Tuesday.
+= the thing that is labelled as a crown | the person who left something behind on Tuesday | the place where something was left on Tuesday
+A The portrait of the [who] shows the [where] in winter. The small figure on the left is the [what].
+= the person who has a portrait | the place that is shown in winter | the thing that is the small figure on the left
+B Visitors may touch the [what] but not the [who], who is on a break in the [where].
+= the thing that visitors may touch | the person who visitors are told not to touch | the place where somebody is taking a break
+B The [what] was donated by the [who] and has upset everyone in the [where] ever since, except the [what].
+= the thing that was donated | the person who donated something | the place where nearly everyone is upset | the thing that is the one exception to the upset
+C The shop no longer sells models of the [what]. The last one is in the [where], with the [who].
+= the thing that the shop used to sell models of | the place where the last model is | the person who is with the last model
+C Postcards of the [where] have sold out. Postcards of the [who] holding the [what] have not.
+= the place that is on the sold-out postcards | the person who is on the postcards that have not sold out | the thing that is being held on a postcard
+Z Please do not feed the [what1].
+Z The [who1] is not an exhibit, despite the rope.
+
+@ Guest feedback form | A page from the guest book
+H Arrival | The room | Breakfast
+A We were greeted by the [who], who took our coats and hung them on the [what] in the [where].
+= the person who greeted the guests | the thing that the coats were hung on | the place where the coats were hung
+A Our luggage was sent to the [where]. In its place we received the [what] and a wink from the [who].
+= the place that the luggage was sent to | the thing that came instead of the luggage | the person who winked
+B The bed was comfortable once the [who] had removed the [what]. The view of the [where] was mostly the [what].
+= the person who made the bed comfortable | the thing that was taken away to make the bed comfortable | the place that the room has a view of | the thing that blocks most of the view
+B At {time} the [who] came through our room on the way to the [where], carrying the [what].
+= the person who walked through the guests' room | the place that somebody was on the way to | the thing that was carried through the guests' room
+C Breakfast was served in the [where]. I asked for toast and got the [what]. The [who] got my toast.
+= the place where breakfast was served | the thing that came instead of toast | the person who got the guest's toast
+C The [who] buttered the [what] in front of everyone in the [where]. Nobody spoke.
+= the person who did some buttering | the thing that was buttered | the place where nobody spoke
+Z Four stars. We would return for the [what1].
+Z We have booked again, in the [where2], away from the [who1].
+
+@ School trip report | What we did on our trip
+H Departure | The visit | Return
+A We left at {time} with {n} pupils, the [who] and the [what], and stopped first at the [where].
+= the person who set off with the pupils | the thing that set off with the pupils | the place that was the first stop
+A The coach was full, so the [who] stayed behind in the [where] with the [what] for company.
+= the person who stayed behind | the place where somebody stayed behind | the thing that stayed behind for company
+B The guide, the [who], spoke for an hour about the [what]. One pupil hid in the [where] and came back with the [what].
+= the person who was the guide | the thing that the guide spoke about | the place where a pupil hid | the thing that a pupil came back with
+B The pupils liked the [where] best. Asked to draw it, they all drew the [who] falling over the [what].
+= the place that the pupils liked best | the person who is in every drawing | the thing that somebody falls over in every drawing
+C We counted the pupils in the [where] and had one too many. It was the [who], dressed as the [what].
+= the place where the pupils were counted | the person who was counted as a pupil | the thing that somebody was dressed as
+C On the way home the [what] was sick. The [who] cleaned the [where] and will not discuss it.
+= the thing that was sick | the person who did the cleaning | the place that had to be cleaned
+Z Next year: the [where1] again, without the [who2].
+Z Every pupil has written a thank-you card to the [what1].
+
+@ Sorry we missed you | Delivery card
+H First attempt | Second attempt | Your parcel now
+A The door was answered by the [who], who signed for the [what] and then locked it in the [where].
+= the person who answered the door | the thing that was signed for | the place where something was locked away
+A Nobody was home. We left a card with the [who], who was in the [where] talking to the [what].
+= the person who was left a card | the place where somebody was having a conversation | the thing that was being talked to
+B We tried the [where]. The [who] took the box, kept the [what] and gave us back the box.
+= the place that was tried on the second attempt | the person who gave back an empty box | the thing that was taken from the box and kept
+B The parcel had become heavier. We opened it in the [where] and found the [who], the [what] and a small picnic.
+= the place where the parcel was opened | the person who was inside the parcel | the thing that was inside the parcel
+C Your parcel is in the [where], under the [what]. Bring proof of address and the [who].
+= the place where the parcel is now | the thing that is on top of the parcel | the person who must be brought along
+C Your parcel has been swapped for the [what]. To appeal, whisper to the [who] through the door of the [where].
+= the thing that replaced the parcel | the person who listens to appeals | the place that has a door to whisper through
+Z Redelivery will be attempted by the [what2].
+Z The [who1] says you look nice today.
+
+@ Vegetable show: judges' remarks | Flower and vegetable show
+H Vegetables | Flowers | Disputes
+A First prize went to the [who] for a marrow shaped like the [what], grown in the dark of the [where].
+= the person who won first prize | the thing that the marrow looks like | the place where the marrow was grown
+A The largest entry was the [what], which nobody had entered. The [who] had painted it green in the [where].
+= the thing that was the largest entry | the person who did some painting | the place where something was painted green
+B The roses by the [where] were admired by all except the [who], who preferred the [what].
+= the place that has roses beside it | the person who was the only one not to admire the roses | the thing that was preferred to the roses
+B The [who] entered a single daisy, standing in the [what]. It was the best thing in the [where].
+= the person who entered a daisy | the thing that the daisy stood in | the place where the daisy was the best thing
+C The [who] was seen watering the [what] in the [where] at night. It has grown.
+= the person who was out watering at night | the thing that was watered | the place where the watering was done
+C The [who] lodged a protest. It lodged so firmly in the [where] that we had to free it with the [what].
+= the person who lodged a protest | the place where the protest got stuck | the thing that freed the protest
+Z The cup stays with the [who2], pending a second look at the [what1].
+Z Next year there will be a separate class for the [what1].
+
+@ Fire drill report | Drill, Tuesday: findings
+H Alarm | Evacuation | Lessons
+A The alarm was raised at {time} by the [who], who had sat on the [what] in the [where].
+= the person who raised the alarm | the thing that was sat on | the place where the alarm was raised
+A The bell did not ring, so the [who] ran through the [where] hitting the [what] with the [what].
+= the person who ran about making a noise | the place that somebody ran through | the thing that was hit | the thing that was used for hitting
+B Everyone left in {n} minutes except the [who], who went back to the [where] for the [what].
+= the person who went back | the place that somebody went back to | the thing that somebody went back for
+B Staff gathered in the [where], as planned. The [who] had already reserved it for the [what].
+= the place where the staff gathered | the person who had made a reservation | the thing that had a place reserved for it
+C In future the [what] must not be used to hold open the door of the [where]. The [who] knows why.
+= the thing that must not hold a door open | the place that has a door that was held open | the person who knows why
+C The [who] should save people first and the [what] second. The [where] can save itself.
+= the person who should save people first | the thing that should be saved second | the place that can save itself
+Z There was no fire. The [what1] was warm for other reasons.
+Z The next drill is a secret. The [who1] has told everyone.
+
+@ Rehearsal notes | Notes for the cast
+H Act one | Act two | Props
+A The [who] enters from the [where], trips over the [what] and says the line anyway.
+= the person who trips | the place that somebody enters from | the thing that is tripped over
+A In the storm scene the [who] must shake the [what] harder. People in the [where] should feel wet.
+= the person who must shake something harder | the thing that needs more shaking | the place where people should feel wet
+B The duel is now fought with the [what] and the [what]. The [who] faints in the [where], not on the piano.
+= - | - | the person who faints | the place where somebody faints
+B The [who] forgot the second act and described the [where] instead. The [what] got a round of applause.
+= the person who forgot the second act | the place that was described instead of the second act | the thing that got a round of applause
+C The [what] must look real. The [who] suggests borrowing the one in the [where].
+= the thing that must look real | the person who suggests borrowing something | the place that something could be borrowed from
+C Whoever glued the [what] to the [who] should report to the [where] with warm water.
+= the thing that has been glued to somebody | the person who has something glued on | the place where warm water is needed
+Z Opening night is Friday. The [what1] knows its lines.
+Z The part of the moon will be played by the [who2].
+
+@ Overdue book notice | Library reminder
+H Items overdue | Condition | Charges
+A The book "a short history of the [where]" was borrowed by the [who] in spring and returned as the [what].
+= the place that has a book about its history | the person who borrowed a book in spring | the thing that came back instead of a book
+A The [who] has borrowed {n} books about the [what] and is reading them aloud in the [where].
+= the person who reads aloud | the thing that the borrowed books are about | the place where somebody reads aloud
+B Page {n} has been replaced with a drawing of the [what] in the [where]. The [who] looks happy in it.
+= the thing that is in a drawing | the place that is in a drawing | the person who looks happy in a drawing
+B The book smells of the [where]. Between the pages we found the [what], pressed flat, and a note to the [who].
+= the place that the book smells of | the thing that was pressed flat | the person who was written a note
+C The fine is {n} coins, or the [what], left quietly in the [where]. The [who] cannot give change.
+= the thing that would pay the fine | the place where a payment may be left | the person who cannot give change
+C Fines have been waived because the [who] cried. Please dry the [what] and put it back in the [where].
+= the person who cried | the thing that needs drying | the place that something should be put back in
+Z For renewals, ask the [who1], who will say no.
+Z The [what1] cannot be borrowed. It is staff.
+
+@ Weather station log | Weather, as observed
+H Morning | Afternoon | Outlook
+A Fog until ten. The [who] went out to find the [where] and came back with the [what].
+= the person who went out in the fog | the place that somebody went out to find | the thing that was brought back from the fog
+A Rain fell in the [where] only. The [who] sheltered under the [what] and blamed the [what].
+= the place where it rained | the person who took shelter | the thing that gave shelter | the thing that was blamed
+B The wind turned the [what] around {n} times. The [who] wrote this down in the [where], twice.
+= the thing that was turned around by the wind | the person who wrote something down twice | the place where something was written down
+B Bright spells. The [who] dried the [what] on the roof of the [where].
+= the person who had something to dry | the thing that was put out to dry | the place that had something drying on its roof
+C Tomorrow: a chance of the [what] near the [where]. The [who] advises gloves.
+= the thing that is forecast for tomorrow | the place that is named in the forecast | the person who advises gloves
+C Pressure is falling. So is the [what], off the roof of the [where]. The [who] says it will brighten up.
+= the thing that is falling | the place that something is falling off | the person who expects it to brighten up
+Z The thermometer has been replaced with the [what1].
+Z The [who1] is paid by the cloud.
+
+@ Village fete accounts | Fete committee: the money
+H Stalls | Losses | Surplus
+A The [who] charged {n} coins to guess the weight of the [what]. Nobody could lift it out of the [where].
+= the person who charged for guesses | the thing that nobody could lift | the place that something could not be lifted out of
+A The raffle was won by the [who]. The prize was the [what], already in use in the [where].
+= the person who won the raffle | the thing that was the raffle prize | the place where the prize is already in use
+B We lost {n} coins on teas after the [who] served them in the [what]. The [where] is still sticky.
+= the person who served the teas | the thing that the tea was served in | the place that is still sticky
+B The coconut stall closed when the [what] hit the [who]. The coconut was later found in the [where].
+= the thing that hit somebody | the person who was hit | the place where the coconut was found
+C The money left over will repair the [where] and polish the [what]. The [who] voted against both.
+= the place that will be repaired | the thing that will be polished | the person who voted against both plans
+C We made enough to replace the [what]. The [who] has been asked to give back the [where].
+= the thing that can now be replaced | the person who has been asked to give something back | the place that should be given back
+Z Audited by the [who1], using the [what1].
+Z The pony has been thanked. The [who2] has not.
+
+@ Operating instructions | Read this first
+H Before use | In use | Care
+A Unpack the [what] in the [where]. If the [who] is also in the box, stop.
+= the thing that has to be unpacked | the place where the unpacking is done | the person who may be in the box
+A Place the [what] on top of the [what]. Step back into the [where] and call the [who].
+= the thing that goes on top | the thing that goes underneath | the place that you step back into | the person who has to be called
+B Turn the handle until the [who] hums. A hum from the [where] is normal. A hum from the [what] is not.
+= the person who should hum | the place that is allowed to hum | the thing that has an abnormal hum
+B Never point the [what] at the [who]. If this happens, leave by the [where].
+= the thing that must not be pointed | the person who must not be pointed at | the place that is the way out
+C Clean the [what] monthly with a soft cloth. Store it in the [where]. Do not store it in the [who].
+= the thing that is cleaned every month | the place that is right for storage | the person who was ruled out for storage
+C Spare parts can be had from the [who], who lives in the [where] and accepts the [what] as payment.
+= the person who has the spare parts | the place where somebody lives | the thing that is accepted as payment
+Z The guarantee ends if anyone has spoken to the [what1].
+Z For help, ring the bell. The [who1] will look up.
+
+@ References for former staff | To whom it may concern
+H Skills | Character | Recommendation
+A In {n} years here the [who] repaired the [what] once and flooded the [where] twice.
+= the person who caused two floods | the thing that was repaired once | the place that was flooded
+A The [who] can carry the [what] through the [where] without once looking at the [what].
+= the person who is good at carrying | the thing that can be carried without looking | the place that somebody can walk through with a load | -
+B Punctual. The [who] is always in the [where] by nine, with or without the [what].
+= the person who is punctual | the place where somebody arrives by nine | the thing that is only sometimes brought to work
+B Honest. When the [what] went missing from the [where], the [who] confessed before we had noticed.
+= the thing that went missing before the confession | - | the person who confessed
+C I would trust the [who] with the [what], though not in the [where], and not on a Thursday.
+= the person who is trusted, except on Thursdays | the thing that somebody may be trusted with | -
+C We shall miss the [who]. We already miss the [what], which was in the [where] until the interview.
+= the person who will be missed | - | the place where something was kept until the interview
+Z Please do not send the [who2] back.
+Z Written in the [where1], by torchlight, of my own free will.
+
+@ Night porter's log | The night book
+H Ten o'clock | Midnight | Dawn
+A All quiet. The [who] asked for the key to the [where]. I handed over the [what] instead.
+= the person who asked for a key | the place that the key was for | the thing that was handed over instead of a key
+A Found the [what] outside the [where], wearing a scarf. The [who] says it looked cold.
+= the thing that was wearing a scarf | the place that something stood outside | the person who thought something looked cold
+B Footsteps in the [where]. It was the [who], taking the [what] for a walk.
+= the place where there were footsteps | the person who was out with something for a walk | the thing that was taken for a walk
+B The lights went out. Somebody, possibly the [who], swapped the [what] for the [what]. The [where] was not fooled.
+= the person who may have made a swap | - | - | the place that saw through the swap
+C Sun up. The [who] was asleep in the [where] with one arm round the [what].
+= the person who was asleep at dawn | the place where somebody was asleep | the thing that was held by a sleeper
+C Handed over to the [who]. Nothing to report except the [what], and the smell from the [where].
+= the person who took over at dawn | the thing that had to be reported at dawn | the place that smells
+Z I asked again for a torch. They sent the [what1].
+Z A quiet night, by the standards of the [where1].
+
+@ Menu corrections | Canteen: we regret the error
+H Starters | Mains | Puddings
+A For "soup of the day" read "soup of the [who]". It is served in the [where], inside the [what].
+= the person who has a soup named after them | the place where the soup is served | the thing that the soup is served inside
+A The soup did not contain the [what]. It contained the [what]. The [who] regrets this from the [where].
+= the thing that was wrongly said to be in the soup | the thing that was in the soup | the person who regrets the soup | the place where somebody is feeling regret
+B The pie is large enough for the [who]. Please eat it in the [where], away from the [what].
+= the person who would fit the size of the pie | the place where the pie should be eaten | the thing that should be kept away from the pie
+B For "roast lamb" read "the [what]". Complaints go to the [who], who is hiding in the [where].
+= the thing that replaces the roast lamb | the person who receives complaints | the place where somebody is hiding
+C The jelly was set in the [where], around the [what]. The [who] says to chew carefully.
+= the place where the jelly was set | the thing that is inside the jelly | the person who advises careful chewing
+C There is no pudding. The [who] took it to the [where] and came back with the [what].
+= the person who took the pudding away | the place that the pudding was taken to | the thing that came back instead of the pudding
+Z Vegetarians may have the [what1].
+Z Tips may be left under the [what2].
+
+@ Flat inspection | Inventory of a rented flat
+H Hall | Main room | Deposit
+A The tenant, the [who], keeps the [what] in the doorway. To enter, one must go round by the [where].
+= the person who is the tenant | the thing that is in the doorway | the place that you have to go round by
+A A hole in the wall gives a fine view of the [where]. The [who] covers it with the [what] when guests come.
+= the place that can be seen through a hole | the person who covers up a hole | the thing that is used to cover a hole
+B There is a stain in the shape of the [what]. The [who] says it came with the [where].
+= the thing that the stain looks like | the person who has an explanation for the stain | the place that the stain is said to have come with
+B The ceiling is held up by the [what]. We asked the [who] not to sneeze, and left through the [where].
+= the thing that holds up the ceiling | the person who was asked not to sneeze | the place that the inspectors left through
+C We have kept back {n} coins for the [what], which the [who] had wallpapered to the [where].
+= the thing that has been wallpapered to something | the person who did some wallpapering | the place that had something wallpapered to it
+C The deposit will be returned once the [who] has removed the [what] from the [where], or the reverse.
+= the person who must clear something out to get the deposit back | - | -
+Z The goldfish has a separate lease. It is with the [who2].
+Z The [who1] may stay until the [what1] dries.
+
+@ Neighbourhood newsletter | News from the street
+H Sightings | Suspicions | Good news
+A A stranger was seen measuring the [where]. It was the [who], who wanted to know if the [what] would fit.
+= the place that was being measured | the person who was doing the measuring | the thing that may or may not fit
+A The [what] has been outside the [where] for {n} days. The [who] has started nodding to it.
+= the thing that has been outside for days | the place that something has been outside for days | the person who has started nodding
+B Someone is leaving the [what] on doorsteps. Suspicion falls on the [who], who smells of the [where].
+= the thing that is left on doorsteps | the person who is under suspicion | the place that somebody smells of
+B The [who] has bought binoculars, the [what] and a map of the [where]. We are being watched back.
+= the person who bought binoculars | the thing that was bought along with binoculars | the place that is on a map
+C The [what] is back in the [where]. The [who] wept, then sent us an invoice.
+= the thing that is back | the place that something is back in | the person who sent an invoice
+C The [who] has agreed to keep the [what] indoors. Residents held a small party in the [where].
+= the person who has agreed to something | the thing that must be kept indoors | the place where there was a party
+Z Stay alert. Wave at the [who2].
+Z If you see the [what1], act natural.
+
+@ Annual stocktake | Counting day
+H Counted | Not counted | Adjustments
+A In the [where] we counted the [what], then the [what], then the [who], who was asleep on a shelf.
+= the place where the shelf is | the thing that was counted first | the thing that was counted second | the person who was asleep on a shelf
+A We found one of everything, except in the [where], where the [who] had hidden the [what].
+= the place where something was hidden | the person who hid something | the thing that was hidden
+B The [what] could not be counted, as it kept moving. The [who] chased it into the [where].
+= the thing that kept moving | the person who gave chase | the place that something was chased into
+B We did not count the [where]. The [who] was in there with the [what] and asked for privacy.
+= the place that was left out of the count | the person who asked for privacy | the thing that was with somebody who wanted privacy
+C The [what] has been written off. The [who] did the writing, in chalk, on the door of the [where].
+= the thing that has been written off | the person who wrote in chalk | the place that has chalk on its door
+C We were one short, so the [who] drew the [what] on the wall of the [where].
+= the person who did a drawing | the thing that was drawn | the place that has a drawing on its wall
+Z The total is correct if the [what1] counts as two.
+Z The [who1] has been counted and is in good order.
+
+@ Orchestra tour diary | Three nights on the road
+H First night | Second night | Last night
+A Our venue was double-booked, so we played in the [where]. The [who] conducted with the [what].
+= the place where the first concert was held | the person who conducted | the thing that was used for conducting
+A The [who] left the music in the [where]. We improvised around the [what] for {n} minutes.
+= the person who left the music behind | the place where the music was left | the thing that the orchestra improvised around
+B During the quiet part the [what] fell on the [who]. They heard it in the [where], and clapped.
+= the thing that fell | the person who was under something when it fell | the place where people clapped
+B The audience was the [who]. We played beautifully. The [what] was thrown from the [where], with affection.
+= the person who was the whole audience | the thing that was thrown | the place that something was thrown from
+C For an encore the [who] played the [what]. We were asked to leave by way of the [where].
+= the person who played the encore | the thing that was played as an encore | the place that the orchestra had to leave by
+C We sold out the [where]. Then the [who] sat on the [what] and everybody got their money back.
+= the place that was sold out | the person who sat on something | the thing that was sat on
+Z One review: "The [what1] was in tune."
+Z Next season we travel without the [who1].
+
+@ Experiment record | Laboratory notebook, page nine
+H Method | Results | Conclusion
+A The [what] was lowered into the [where] on a string while the [who] took notes.
+= the thing that was on a string | the place that something was lowered into | the person who took notes
+A We gave the [who] the [what] and gave a second volunteer nothing. Both were watched from the [where].
+= the person who was given something | the thing that was given to a volunteer | the place that the volunteers were watched from
+B After {n} minutes the [what] was warmer than the [who]. The [where] did not change.
+= the thing that was the warmer of the two | the person who was the cooler of the two | the place that was seen to stay the same
+B The [what] turned blue. The [who] turned blue as well, and was moved to the [where].
+= the thing that turned blue | the person who turned blue | the place that a blue person was moved to
+C The [what] did not respond to compliments. The [who], however, is now stuck to the door of the [where].
+= the thing that was paid compliments | the person who is stuck to a door | the place that has somebody stuck to its door
+C Further study is needed. The [who] would like more money, the [what] and the use of the [where].
+= the person who would like more money | the thing that is on somebody's wish list | the place that somebody would like to use
+Z The experiment could not be repeated, as the [who1] said no.
+Z Published nowhere. Read aloud to the [what1].
+
+@ Letter of apology, fourth draft | Letter, unsent
+H Regret | Explanation | Amends
+A I am sorry about the [what]. I did not know the [who] was in the [where] when I let go of it.
+= the thing that the writer is sorry about | - | -
+A Please forgive the state of the [where]. The [who] told me the [what] was house-trained.
+= the place that the writer asks forgiveness for | the person who said something was house-trained | the thing that was supposed to be house-trained
+B I was carrying the [what] through the [where] when the [who] said "boo".
+= the thing that was in the writer's hands when somebody said "boo" | the place that the writer was walking through | the person who said "boo"
+B In the dark the [what] looks very like the [who]. I had hugged it twice before we reached the [where].
+= the thing that was hugged by mistake | the person who looks like something else in the dark | the place that was reached after two hugs
+C I enclose the [what], as good as new. The [who] glued it together in the [where].
+= the thing that comes with the letter | the person who did the gluing | the place where the gluing was done
+C I have sent the [who] to clean the [where]. Please send back the [what] when convenient.
+= the person who has been sent to do some cleaning | the place that is going to be cleaned | the thing that should be sent back
+Z Yours in shame, and in the [where1].
+Z P.S. The [who2] is not sorry.
+
+@ Platform announcements | Heard on the platform
+H Delays | Seating | On board
+A The {time} is delayed because the [what] is on the line. The [who] is reasoning with it from the [where].
+= the thing that is on the line | the person who is reasoning with something | the place that the reasoning is done from
+A The {time} will leave from the [where]. Please follow the [who], who is holding up the [what].
+= the place that the next departure is from | the person who should be followed | the thing that is being held up
+B The quiet carriage is reserved for the [who]. The [what] travels in the [where] and pays full fare.
+= the person who has the quiet carriage | the thing that pays full fare | the place where something travels at full fare
+B Passengers with the [what] should face the [where]. Passengers with the [who] have our sympathy.
+= the thing that makes its owners face a certain place | the place that some passengers should face | the person who makes us feel sorry for fellow passengers
+C Today's buffet is the [what]. The [who] will come round with it, starting in the [where].
+= the thing that is today's buffet | the person who brings the buffet round | the place where the buffet round starts
+C If you see the [what] left alone, tell the [who]. Do not take it to the [where]. We tried that.
+= the thing that should not be left alone | the person who should be told | the place that has been tried before
+Z Mind the [what1].
+Z We thank you for your patience, and the [who1] for very little.
+
+@ Suggestion box: contents | From the suggestion box
+H Suggestions | Replies | Refusals
+A "Put the [what] in the [where], where the [who] can see it." This was submitted {n} times.
+= the thing that somebody would like on show | the place that something might be put in | the person who should be able to see something
+A "More chairs in the [where]. Less of the [who]." This was written on the back of the [what].
+= the place that is short of chairs | the person who is wanted in smaller amounts | the thing that was written on
+B We have considered heating the [where]. The [who] feels the [what] is warm enough for everyone.
+= the place that might be heated | the person who has a view on the heating | the thing that is said to be warm enough
+B The [what] will not be replaced by the [what]. The [who] put it to a vote in the [where], alone.
+= the thing that gets to stay | the thing that was turned down as a replacement | the person who held a vote | the place where a vote was held
+C The race between the [what] and the [who] is refused. The [where] is too short.
+= the thing that was entered in a race | the person who was entered in a race | the place that is too short
+C No, the [who] may not marry the [what], in the [where] or elsewhere.
+= the person who was refused a wedding | the thing that was refused a wedding | the place that was ruled out for a wedding
+Z The box itself has been stolen. We suspect the [who1].
+Z Keep them coming. The [what2] is propped up on them.
+
+@ Handover notes | If you are reading this, I have left
+H Daily | Weekly | Never
+A Each morning say hello to the [who], then turn the [what] to face the [where].
+= the person who must be greeted each morning | the thing that must be turned each morning | the place that something must be turned towards
+A Feed whatever is in the [where]. The [who] thinks it is the [what]. I have stopped asking.
+= the place where something is being fed | the person who has a theory about the feeding | the thing that may be the one being fed
+B On Mondays the [who] swaps the [what] for the [what]. Act surprised. Then sweep the [where].
+= the person who makes a swap on Mondays | - | - | the place that must be swept
+B Oil the [what]. Dust the [who]. Air the [where]. In that order, after last time.
+= the thing that must be oiled | the person who must be dusted | the place that must be aired
+C Never take the [what] into the [where]. The [who] did, and now only hums.
+= the thing that must stay out of a certain place | the place that something must never be taken into | the person who now only hums
+C Never ask the [who] about the [where]. If it comes up, point at the [what] and leave.
+= the person who must not be asked something | the place that must not be asked about | the thing that you should point at
+Z The spare key is inside the [what1]. Sorry.
+Z You will be fine. The [who1] was fine for nearly a week.
+
+@ Match report, second team | From our football correspondent
+H First half | Second half | Afterwards
+A The [who] scored early, off the [what], from somewhere near the [where].
+= the person who scored | the thing that the goal went in off | the place that the goal was scored near
+A We lined up without the [who], who was in the [where]. The [what] played in goal and was rarely beaten.
+= the person who is named as missing from the line-up | the place where somebody was instead of playing | the thing that played in goal
+B Play stopped for {n} minutes while the [who] looked for the ball in the [where]. It was under the [what].
+= the person who looked for the ball | the place where the ball was lost | the thing that the ball was under
+B The visitors brought on the [what]. We replied with the [who], who ran the wrong way, into the [where].
+= the thing that came on for the visitors | the person who ran the wrong way | the place that somebody ran into by mistake
+C The teams shared oranges in the [where]. The [who] was named best player, narrowly ahead of the [what].
+= the place where the oranges were shared | the person who was named best player | the thing that was nearly named best player
+C The result will be decided by the [who], who is weighing the [what] in the [where].
+= the person who will decide the result | the thing that is being weighed | the place where the weighing is done
+Z Final score: one each, and the [what1].
+Z The [who2] has retired again.

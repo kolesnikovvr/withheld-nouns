@@ -1,0 +1,20 @@
+[package]
+name = "withheld-nouns"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "A daily logic puzzle: work out the nouns under the black bars"
+
+[lib]
+name = "withheld_nouns"
+
+[[bin]]
+name = "wn"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

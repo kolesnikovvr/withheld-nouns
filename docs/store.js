@@ -1,0 +1,106 @@
+// Saved progress and dates, without any page parts, so it can be tested on its own.
+
+export const FIRST_DAY = 20812; // 25 December 2026, see src/generate.rs
+export const DAY_MS = 86400000;
+
+const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const count = (v) => (Number.isFinite(v) && v >= 0 ? v : 0);
+
+/** The local calendar day, in days since 1 January 1970. */
+export function dayOf(date) {
+  return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS);
+}
+
+export function newSheet(day) {
+  return { opened: day, ink: {}, pencil: {}, off: {}, ticks: [], marks: {}, slips: 0, hints: 0, hintAt: null, time: 0, done: false };
+}
+
+/** Repairs one stored sheet, or returns null when nothing can be saved. */
+function readSheet(raw) {
+  if (!isObject(raw) || !isObject(raw.ink)) return null;
+  const sheet = newSheet(Number.isInteger(raw.opened) ? raw.opened : null);
+  for (const key of ["ink", "pencil", "marks"]) if (isObject(raw[key])) sheet[key] = { ...raw[key] };
+  if (isObject(raw.off)) for (const [b, list] of Object.entries(raw.off)) if (Array.isArray(list)) sheet.off[b] = [...list];
+  if (Array.isArray(raw.ticks)) sheet.ticks = [...raw.ticks];
+  for (const key of ["slips", "hints", "time"]) sheet[key] = count(raw[key]);
+  if (typeof raw.hintAt === "string") sheet.hintAt = raw.hintAt;
+  sheet.done = raw.done === true;
+  return sheet;
+}
+
+/** Reads the stored text. Whatever is damaged is dropped; the rest is kept. */
+export function read(text) {
+  let raw = null;
+  try {
+    raw = JSON.parse(text);
+  } catch { /* not JSON */ }
+  const store = { seen: false, sheets: {}, results: {} };
+  if (!isObject(raw)) return store;
+  store.seen = raw.seen === true;
+  if (isObject(raw.sheets)) {
+    for (const [id, value] of Object.entries(raw.sheets)) {
+      const sheet = /^(daily|practice) /.test(id) ? readSheet(value) : null;
+      if (sheet) store.sheets[id] = sheet;
+    }
+  }
+  if (isObject(raw.results)) for (const day of Object.keys(raw.results)) if (/^\d+$/.test(day) && raw.results[day] === true) store.results[day] = true;
+  return store;
+}
+
+/** Drops marks that do not belong to this puzzle. */
+export function fit(sheet, puzzle) {
+  const card = (b, w) => puzzle.bars[b] && puzzle.bars[b].open.includes(w);
+  for (const [b, w] of Object.entries(sheet.ink)) if (!puzzle.bars[b] || puzzle.bars[b].answer !== w) delete sheet.ink[b];
+  for (const [b, w] of Object.entries(sheet.pencil)) if (!card(b, w) || b in sheet.ink) delete sheet.pencil[b];
+  for (const b of Object.keys(sheet.off)) sheet.off[b] = sheet.off[b].filter((w) => card(b, w));
+  sheet.ticks = sheet.ticks.filter((i) => i in puzzle.notes);
+  sheet.done = Object.keys(sheet.ink).length === puzzle.bars.length;
+  return sheet;
+}
+
+/**
+ * What to write when this tab changed only the sheet `id` (or nothing, when null).
+ * Everything else comes from the disk, so another tab's work stays. A finished sheet
+ * is never replaced by an unfinished one. Only the newest practice sheet is kept.
+ */
+export function merge(disk, mine, id) {
+  const out = {
+    seen: disk.seen || mine.seen,
+    sheets: { ...disk.sheets },
+    results: { ...disk.results, ...mine.results },
+  };
+  const sheet = id === null ? undefined : mine.sheets[id];
+  if (sheet && !(out.sheets[id]?.done && !sheet.done)) out.sheets[id] = sheet;
+  if (id?.startsWith("practice ")) {
+    for (const key of Object.keys(out.sheets)) if (key.startsWith("practice ") && key !== id) delete out.sheets[key];
+  }
+  return out;
+}
+
+/** A sheet counts for its own day if it was opened on that day, however late it is finished. */
+export const counts = (sheet, day) => day !== null && sheet.done && sheet.opened === day;
+
+/** Days in a row, ending today or, when today is still open, yesterday. */
+export function streak(results, today) {
+  let last = results[today] ? today : today - 1;
+  let n = 0;
+  while (results[last]) {
+    n += 1;
+    last -= 1;
+  }
+  return n;
+}
+
+/** Decides what an address shows: { open }, { open, late } or { wait }. */
+export function choose(hash, today, seen) {
+  const trial = hash.match(/^#practice-(\d{1,10})-([0-6])$/);
+  if (trial && Number(trial[1]) < 2 ** 32) return { open: `practice ${Number(trial[1])} ${trial[2]}` };
+  if (hash === "#sample") return { open: "tutorial" };
+  const date = hash.match(/^#(\d{4})-(\d\d)-(\d\d)$/);
+  if (!date && !seen) return { open: "tutorial" };
+  if (today < FIRST_DAY) return { wait: true };
+  if (!date) return { open: `daily ${today}` };
+  const wanted = Date.UTC(date[1], date[2] - 1, date[3]) / DAY_MS;
+  if (wanted >= FIRST_DAY && wanted <= today) return { open: `daily ${wanted}` };
+  return { open: `daily ${today}`, missing: true };
+}
